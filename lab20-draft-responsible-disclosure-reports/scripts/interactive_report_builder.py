@@ -7,6 +7,7 @@ Guides users through creating comprehensive vulnerability reports
 import json
 import datetime
 from pathlib import Path
+
 from report_generator import VulnerabilityReportGenerator
 
 
@@ -31,6 +32,7 @@ class InteractiveReportBuilder:
         self.severity_levels = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]
 
     def get_user_input(self, prompt, required=True, options=None):
+        """Get user input with validation"""
         while True:
             if options:
                 print(f"\nOptions: {', '.join(options)}")
@@ -48,6 +50,7 @@ class InteractiveReportBuilder:
             return user_input
 
     def get_multiline_input(self, prompt):
+        """Get multiline input from user"""
         print(f"\n{prompt}")
         print("(Enter 'END' on a new line to finish)")
 
@@ -61,6 +64,7 @@ class InteractiveReportBuilder:
         return "\n".join(lines)
 
     def get_list_input(self, prompt):
+        """Get list input from user"""
         print(f"\n{prompt}")
         print("(Enter each item on a new line, 'END' to finish)")
 
@@ -75,6 +79,7 @@ class InteractiveReportBuilder:
         return items
 
     def build_vulnerability_data(self):
+        """Interactive vulnerability data collection"""
         print("=== Vulnerability Report Builder ===")
         print("This tool will guide you through creating a comprehensive vulnerability report.")
 
@@ -119,6 +124,8 @@ class InteractiveReportBuilder:
         data["parameters"] = self.get_user_input("Affected Parameters", required=False)
 
         data["description"] = self.get_multiline_input("Technical Description")
+
+        # Quick impact (optional but supported by generator)
         data["quick_impact"] = self.get_multiline_input("Quick Impact Assessment (short summary)")
 
         # Reproduction Steps
@@ -151,6 +158,7 @@ class InteractiveReportBuilder:
         return data
 
     def save_data(self, data, filename=None):
+        """Save vulnerability data to JSON file"""
         if not filename:
             safe_name = data["name"].replace(" ", "_").replace("/", "_")
             timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -166,16 +174,21 @@ class InteractiveReportBuilder:
         return filepath
 
     def run(self):
+        """Run the interactive report builder"""
         try:
+            # Collect vulnerability data
             vuln_data = self.build_vulnerability_data()
 
+            # Save data to JSON
             data_file = self.save_data(vuln_data)
             print(f"\nVulnerability data saved to: {data_file}")
 
+            # Generate report
             generator = VulnerabilityReportGenerator()
             report_file = generator.generate_report(vuln_data)
             print(f"Vulnerability report generated: {report_file}")
 
+            # Ask if user wants to view the report
             view_report = self.get_user_input(
                 "View the generated report? (y/n)",
                 options=["y", "n", "yes", "no"],

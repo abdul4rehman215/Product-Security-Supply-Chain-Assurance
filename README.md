@@ -68,7 +68,16 @@ This is **practical engineering work**, not theoretical notes.
 
 # 🛰 Section 1: Offensive Recon & Threat Modeling (Labs 1–7)
 
-Focus: Attack surface discovery, architecture modeling, enumeration automation.
+<div>
+
+![Category](https://img.shields.io/badge/Category-Offensive%20Recon-darkred?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-OSINT-critical?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Enumeration-ff8800?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Threat%20Modeling-blueviolet?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Attack%20Surface%20Mapping-6f42c1?style=for-the-badge)
+![Defense](https://img.shields.io/badge/Defense-Risk%20Scoring-success?style=for-the-badge)
+
+</div>
 
 | Lab | Title | Focus Area |
 |-----|-------|------------|
@@ -98,7 +107,16 @@ Focus: Attack surface discovery, architecture modeling, enumeration automation.
 
 # 📊 Section 2: Security Data Engineering & Protocol Analysis (Labs 8–14)
 
-Focus: Telemetry pipelines, visualization, reverse engineering, protocol analysis.
+<div>
+
+![Category](https://img.shields.io/badge/Category-Security%20Data%20Engineering-1f6feb?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Telemetry%20Analytics-0ea5e9?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Reverse%20Engineering-7b68ee?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Protocol%20Analysis-9333ea?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Packet%20Engineering-2563eb?style=for-the-badge)
+![Defense](https://img.shields.io/badge/Defense-Anomaly%20Detection-success?style=for-the-badge)
+
+</div>
 
 | Lab | Title | Focus Area |
 |-----|-------|------------|
@@ -129,7 +147,16 @@ Focus: Telemetry pipelines, visualization, reverse engineering, protocol analysi
 
 # 🛡 Section 3: Advanced Security Automation & Vulnerability Engineering (Labs 15–20)
 
-Focus: Protocol testing, fuzzing, attack trees, CVSS scoring, disclosure automation.
+<div>
+
+![Category](https://img.shields.io/badge/Category-Vulnerability%20Engineering-darkgreen?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Protocol%20Fuzzing-red?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Attack%20Trees-orange?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-CVSS%20Quantification-yellow?style=for-the-badge)
+![Focus](https://img.shields.io/badge/Focus-Disclosure%20Automation-0ea5e9?style=for-the-badge)
+![Defense](https://img.shields.io/badge/Defense-Reporting%20Pipelines-success?style=for-the-badge)
+
+</div>
 
 | Lab | Title | Focus Area |
 |-----|-------|------------|

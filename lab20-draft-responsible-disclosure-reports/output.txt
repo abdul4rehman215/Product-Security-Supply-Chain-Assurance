@@ -1,0 +1,201 @@
+===============================
+LAB 20 - FULL OUTPUT LOG
+===============================
+
+----------------------------------------
+1) Project Directory Structure
+----------------------------------------
+
+$ ls -la
+
+total 40
+drwxr-xr-x 10 toor toor 4096 Feb 21 14:52 .
+drwxr-xr-x 38 toor toor 4096 Feb 21 14:50 ..
+drwxr-xr-x  5 toor toor 4096 Feb 21 14:52 .venv
+drwxr-xr-x  2 toor toor 4096 Feb 21 14:52 data
+drwxr-xr-x  2 toor toor 4096 Feb 21 14:52 examples
+drwxr-xr-x  2 toor toor 4096 Feb 21 14:52 guidelines
+drwxr-xr-x  2 toor toor 4096 Feb 21 14:52 reports
+drwxr-xr-x  2 toor toor 4096 Feb 21 14:52 scripts
+drwxr-xr-x  2 toor toor 4096 Feb 21 14:52 templates
+
+
+----------------------------------------
+2) Vulnerability Classification Script
+----------------------------------------
+
+$ python3 templates/vulnerability_classification.py
+
+Vulnerability Classification:
+Type: SQL Injection
+Severity: HIGH
+Score: 8.4
+
+
+----------------------------------------
+3) Sample Report Generation
+----------------------------------------
+
+$ python3 scripts/report_generator.py --sample
+
+Sample report generated: reports/SQL_Injection_in_User_Login_20260221_145643.md
+
+
+----------------------------------------
+4) Reports Directory After Sample
+----------------------------------------
+
+$ ls -la reports/
+
+total 16
+drwxr-xr-x 2 toor toor 4096 Feb 21 14:56 .
+drwxr-xr-x 10 toor toor 4096 Feb 21 14:52 ..
+-rw-r--r-- 1 toor toor 3230 Feb 21 14:56 SQL_Injection_in_User_Login_20260221_145643.md
+
+
+----------------------------------------
+5) Interactive Report Builder Session
+----------------------------------------
+
+$ python3 scripts/interactive_report_builder.py
+
+=== Vulnerability Report Builder ===
+This tool will guide you through creating a comprehensive vulnerability report.
+
+--- Basic Information ---
+Vulnerability Name: Stored XSS in Profile Bio
+
+Select vulnerability type:
+1. SQL Injection
+2. Cross-Site Scripting (XSS)
+3. Cross-Site Request Forgery (CSRF)
+4. Authentication Bypass
+5. Information Disclosure
+6. Remote Code Execution (RCE)
+7. Local File Inclusion (LFI)
+8. Remote File Inclusion (RFI)
+9. Command Injection
+10. XML External Entity (XXE)
+11. Insecure Direct Object Reference
+12. Security Misconfiguration
+13. Other
+
+Enter number: 2
+
+Severity Level: HIGH
+CVSS Score (0.0-10.0): 7.4
+Affected System/Application: Social Portal v4.0
+Discovery Date (YYYY-MM-DD): 2026-02-21
+
+--- Technical Details ---
+Affected Component: Profile Service
+Component Version: 4.0
+Endpoint/Function: /profile/update
+Affected Parameters: bio
+
+Technical Description
+User-controlled 'bio' content is stored and later rendered without output encoding.
+Payloads like <script>...</script> execute in other users' browsers.
+
+Quick Impact Assessment
+Stored XSS enables session theft and account takeover when profiles are viewed.
+
+--- Reproduction Steps ---
+Item 1: Login as a normal user
+Item 2: Navigate to Profile -> Edit
+Item 3: Set bio to <script>alert(1)</script>
+Item 4: Save profile changes
+Item 5: View the profile as another user
+Item 6: Observe JavaScript execution
+Item 7: END
+
+--- Evidence ---
+POST /profile/update HTTP/1.1
+Content-Type: application/json
+
+{"bio":"<script>alert(1)</script>"}
+
+--- Impact Assessment ---
+Account compromise risk, reputational damage, and potential data breach if session tokens are stolen.
+
+--- Remediation Recommendations ---
+Item 1: Apply context-aware output encoding for bio
+Item 2: Enforce input validation/sanitization
+Item 3: Deploy a strict Content Security Policy (CSP)
+Item 4: Mark cookies HttpOnly/Secure where applicable
+Item 5: END
+
+--- Reporter Information ---
+Your Name: toor
+Your Email: toor@lab.local
+Your Organization: AlNafi Labs
+
+Vulnerability data saved to: data/vulnerability_data_Stored_XSS_in_Profile_Bio_20260221_150204.json
+Vulnerability report generated: reports/Stored_XSS_in_Profile_Bio_20260221_150204.md
+
+Report building completed successfully!
+Data file: data/vulnerability_data_Stored_XSS_in_Profile_Bio_20260221_150204.json
+Report file: reports/Stored_XSS_in_Profile_Bio_20260221_150204.md
+Report building completed successfully!
+
+----------------------------------------
+6) Batch Report Generation (JSON)
+----------------------------------------
+
+$ python3 scripts/batch_report_generator.py --input examples/batch_vulnerabilities.json --format json --output reports
+
+Batch Report Generator
+============================================================
+Input: examples/batch_vulnerabilities.json
+Format: json
+Output Directory: reports
+============================================================
+Generated report: reports/Stored_XSS_in_Comments_20260221_150457.md
+Generated report: reports/Authentication_Bypass_via_Token_Reuse_20260221_150457.md
+============================================================
+Reports generated: 2
+- reports/Stored_XSS_in_Comments_20260221_150457.md
+- reports/Authentication_Bypass_via_Token_Reuse_20260221_150457.md
+============================================================
+
+
+----------------------------------------
+7) Batch Report Generation (CSV)
+----------------------------------------
+
+$ python3 scripts/batch_report_generator.py --input examples/batch_vulnerabilities.csv --format csv --output reports
+
+Batch Report Generator
+============================================================
+Input: examples/batch_vulnerabilities.csv
+Format: csv
+Output Directory: reports
+============================================================
+Generated report: reports/SQL_Injection_in_Search_20260221_150523.md
+Generated report: reports/Info_Disclosure_via_Debug_Endpoint_20260221_150523.md
+============================================================
+Reports generated: 2
+- reports/SQL_Injection_in_Search_20260221_150523.md
+- reports/Info_Disclosure_via_Debug_Endpoint_20260221_150523.md
+============================================================
+
+
+----------------------------------------
+8) Final Reports Directory
+----------------------------------------
+
+$ ls -la reports/
+
+total 56
+drwxr-xr-x 2 toor toor 4096 Feb 21 15:05 .
+drwxr-xr-x 10 toor toor 4096 Feb 21 14:52 ..
+-rw-r--r-- 1 toor toor 3230 Feb 21 14:56 SQL_Injection_in_User_Login_20260221_145643.md
+-rw-r--r-- 1 toor toor 3588 Feb 21 15:02 Stored_XSS_in_Profile_Bio_20260221_150204.md
+-rw-r--r-- 1 toor toor 3364 Feb 21 15:04 Stored_XSS_in_Comments_20260221_150457.md
+-rw-r--r-- 1 toor toor 3529 Feb 21 15:04 Authentication_Bypass_via_Token_Reuse_20260221_150457.md
+-rw-r--r-- 1 toor toor 3311 Feb 21 15:05 SQL_Injection_in_Search_20260221_150523.md
+-rw-r--r-- 1 toor toor 3248 Feb 21 15:05 Info_Disclosure_via_Debug_Endpoint_20260221_150523.md
+
+===============================
+END OF LAB 20 OUTPUT
+===============================

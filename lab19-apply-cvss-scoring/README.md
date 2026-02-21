@@ -70,7 +70,8 @@ This lab focused on transforming vulnerability data into structured, measurable,
 
 lab19-apply-cvss-scoring/
 │
-├── commands_lab19.md
+├── README.md
+├── commands.sh
 │
 ├── vulnerabilities/
 │   ├── sample_vulnerabilities.json
@@ -88,8 +89,9 @@ lab19-apply-cvss-scoring/
 │   ├── report.csv
 │   └── executive_summary.txt
 │
-└── output/
-└── output.txt
+├── output.txt
+├── interview_qna.md
+└── troubleshooting.md
 
 ```
 

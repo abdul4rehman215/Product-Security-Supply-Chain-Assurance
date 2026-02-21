@@ -1,0 +1,64 @@
+[
+  {
+    "name": "Stored XSS in Comments",
+    "type": "XSS",
+    "severity": "HIGH",
+    "cvss_score": 7.4,
+    "affected_system": "Blog Platform v3.2",
+    "discovery_date": "2024-02-10",
+    "reporter_name": "Researcher One",
+    "reporter_email": "researcher.one@example.com",
+    "reporter_org": "Security Team",
+    "component": "Comment Module",
+    "component_version": "3.2",
+    "endpoint": "/comments/post",
+    "parameters": "comment",
+    "impact_level": "HIGH",
+    "quick_impact": "Attackers can execute JavaScript in victims' browsers via stored payloads.",
+    "description": "User input is stored without proper encoding and later rendered into HTML, enabling stored XSS.",
+    "reproduction_steps": [
+      "Login as any user",
+      "Post a comment containing <script>alert(1)</script>",
+      "View the comment as another user",
+      "Observe script execution"
+    ],
+    "evidence": "POST /comments/post\\ncomment=<script>alert(1)</script>",
+    "business_impact": "Session theft and account compromise are possible for users viewing malicious comments.",
+    "remediation": [
+      "Encode output contextually",
+      "Sanitize and validate input",
+      "Add Content Security Policy (CSP)"
+    ]
+  },
+  {
+    "name": "Authentication Bypass via Token Reuse",
+    "type": "Authentication Bypass",
+    "severity": "CRITICAL",
+    "cvss_score": 9.6,
+    "affected_system": "API Gateway v1.8",
+    "discovery_date": "2024-03-01",
+    "reporter_name": "Researcher Two",
+    "reporter_email": "researcher.two@example.com",
+    "reporter_org": "Independent",
+    "component": "Auth Middleware",
+    "component_version": "1.8",
+    "endpoint": "/api/*",
+    "parameters": "Authorization header",
+    "impact_level": "HIGH",
+    "quick_impact": "An attacker can reuse tokens to access protected endpoints without valid authentication.",
+    "description": "The middleware fails to validate token freshness and accepts expired/reused tokens under certain conditions.",
+    "reproduction_steps": [
+      "Capture a valid token",
+      "Wait for token expiry",
+      "Replay the expired token against protected endpoint",
+      "Observe successful access"
+    ],
+    "evidence": "GET /api/users\\nAuthorization: Bearer <expired_token>",
+    "business_impact": "Unauthorized access to user data and administrative functions may occur.",
+    "remediation": [
+      "Validate token expiry strictly",
+      "Bind tokens to sessions and rotate",
+      "Add replay detection"
+    ]
+  }
+]

@@ -9,20 +9,22 @@ import csv
 import argparse
 from pathlib import Path
 from typing import List, Dict, Any
+
 from report_generator import VulnerabilityReportGenerator
 
 
 class BatchReportGenerator:
     def __init__(self, output_dir="reports", template_dir="templates"):
-        self.generator = VulnerabilityReportGenerator(
-            template_dir=template_dir,
-            output_dir=output_dir
-        )
+        self.generator = VulnerabilityReportGenerator(template_dir=template_dir, output_dir=output_dir)
 
     def process_json_batch(self, json_file: str) -> List[Path]:
+        """Process vulnerabilities from JSON file"""
         with open(json_file, "r", encoding="utf-8") as f:
             data = json.load(f)
 
+        # Support both formats:
+        # 1) list of vulnerabilities
+        # 2) single vulnerability object
         vulnerabilities = data if isinstance(data, list) else [data]
 
         generated_reports = []
@@ -39,6 +41,7 @@ class BatchReportGenerator:
         return generated_reports
 
     def process_csv_batch(self, csv_file: str) -> List[Path]:
+        """Process vulnerabilities from CSV file"""
         generated_reports = []
 
         with open(csv_file, "r", encoding="utf-8") as f:
@@ -57,27 +60,37 @@ class BatchReportGenerator:
         return generated_reports
 
     def _csv_row_to_vuln_data(self, row: Dict[str, str]) -> Dict[str, Any]:
+        """Convert CSV row to vulnerability data structure"""
         vuln_data: Dict[str, Any] = {}
 
+        # Map CSV columns to vulnerability data fields
         field_mapping = {
             "name": "name",
             "vulnerability_name": "name",
+
             "type": "type",
             "vulnerability_type": "type",
+
             "severity": "severity",
+
             "cvss_score": "cvss_score",
+
             "affected_system": "affected_system",
             "system": "affected_system",
+
             "discovery_date": "discovery_date",
             "date": "discovery_date",
+
             "reporter": "reporter",
             "reporter_name": "reporter_name",
             "reporter_email": "reporter_email",
             "reporter_org": "reporter_org",
+
             "component_version": "component_version",
             "component": "component",
             "endpoint": "endpoint",
             "parameters": "parameters",
+
             "impact_level": "impact_level",
             "quick_impact": "quick_impact",
             "description": "description",
@@ -88,7 +101,6 @@ class BatchReportGenerator:
         for k, v in row.items():
             if v is None:
                 continue
-
             key = k.strip()
             val = v.strip()
 
@@ -99,12 +111,16 @@ class BatchReportGenerator:
             if mapped:
                 vuln_data[mapped] = val
 
+        # Convert csvss_score if present
         if "cvss_score" in vuln_data:
             try:
                 vuln_data["cvss_score"] = float(vuln_data["cvss_score"])
             except ValueError:
+                # keep as string if it fails
                 pass
 
+        # Support list-like CSV fields using semicolon separators
+        # reproduction_steps: "step1;step2;step3"
         if "reproduction_steps" in row and row["reproduction_steps"]:
             steps = [s.strip() for s in row["reproduction_steps"].split(";") if s.strip()]
             vuln_data["reproduction_steps"] = steps
@@ -116,17 +132,24 @@ class BatchReportGenerator:
         return vuln_data
 
     def _normalize_vuln_data(self, data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Ensure required keys exist and apply safe defaults.
+        The schema requires: name, type, severity, affected_system, discovery_date
+        """
+        # Required defaults
         data.setdefault("name", "Unknown Vulnerability")
         data.setdefault("type", "Other")
         data.setdefault("severity", "MEDIUM")
         data.setdefault("affected_system", "Unknown System")
         data.setdefault("discovery_date", __import__("datetime").date.today().isoformat())
 
+        # Reporter defaults
         data.setdefault("reporter_name", "Anonymous")
         data.setdefault("reporter_email", "security@example.com")
         data.setdefault("reporter_org", "Independent Researcher")
         data.setdefault("reporter", f"{data['reporter_name']} ({data['reporter_org']})")
 
+        # Optional defaults
         data.setdefault("component_version", "Unknown Version")
         data.setdefault("component", "Unknown Component")
         data.setdefault("endpoint", "Unknown Endpoint")
@@ -147,9 +170,7 @@ class BatchReportGenerator:
 
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Batch generate vulnerability reports from CSV or JSON."
-    )
+    parser = argparse.ArgumentParser(description="Batch generate vulnerability reports from CSV or JSON.")
     parser.add_argument("--input", required=True, help="Path to input CSV or JSON file")
     parser.add_argument("--format", choices=["csv", "json"], required=True, help="Input format")
     parser.add_argument("--output", default="reports", help="Output directory for reports")
@@ -157,10 +178,7 @@ def main():
 
     args = parser.parse_args()
 
-    batch = BatchReportGenerator(
-        output_dir=args.output,
-        template_dir=args.templates
-    )
+    batch = BatchReportGenerator(output_dir=args.output, template_dir=args.templates)
 
     print("Batch Report Generator")
     print("=" * 60)

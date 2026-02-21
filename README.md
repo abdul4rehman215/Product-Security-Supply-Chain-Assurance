@@ -2,7 +2,7 @@
 
 > Enterprise-Grade Offensive Engineering • Protocol Security • Vulnerability Lifecycle • Automation-Driven Security Workflows
 
-A complete 20-lab hands-on security engineering series focused on discovering, modeling, testing, quantifying, and responsibly disclosing security weaknesses — from attack surface reconnaissance and reverse engineering to protocol fuzzing, CVSS scoring, and structured executive reporting.
+### A complete 20-lab hands-on security engineering series focused on discovering, modeling, testing, quantifying, and responsibly disclosing security weaknesses — from attack surface reconnaissance and reverse engineering to protocol fuzzing, CVSS scoring, and structured executive reporting.
 
 ---
 
@@ -28,6 +28,13 @@ A complete 20-lab hands-on security engineering series focused on discovering, m
 ![Labs](https://img.shields.io/badge/Labs-20%20Hands--On-brightgreen?style=for-the-badge)
 ![Level](https://img.shields.io/badge/Level-Intermediate%20→%20Advanced-blueviolet?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-Completed-success?style=for-the-badge)
+
+<!-- ================= REPO METADATA ================= -->
+
+![Repo Size](https://img.shields.io/github/repo-size/abdul4rehman215/Product-Security-Supply-Chain-Assurance?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/abdul4rehman215/Product-Security-Supply-Chain-Assurance?style=for-the-badge)
+![Forks](https://img.shields.io/github/forks/abdul4rehman215/Product-Security-Supply-Chain-Assurance?style=for-the-badge)
+![Last Commit](https://img.shields.io/github/last-commit/abdul4rehman215/Product-Security-Supply-Chain-Assurance?style=for-the-badge)
 
 </div>
 

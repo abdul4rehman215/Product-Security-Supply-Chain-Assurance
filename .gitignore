@@ -1,0 +1,133 @@
+# =========================================================
+# PYTHON (Global)
+# =========================================================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =========================================================
+# VIRTUAL ENVIRONMENTS
+# =========================================================
+venv/
+.venv/
+env/
+ENV/
+.env/
+threat-env/
+boofuzz-env/
+
+# =========================================================
+# JUPYTER
+# =========================================================
+.ipynb_checkpoints/
+
+# =========================================================
+# LOGS
+# =========================================================
+*.log
+logs/*.log
+logs/*.json
+fuzzing.log
+automated_fuzzing.log
+
+# =========================================================
+# OSINT TOOLS (Do not commit tool clones or raw DBs)
+# =========================================================
+spiderfoot/
+recon-ng/
+results/raw/
+*.sqlite
+*.db
+
+# =========================================================
+# ANDROID APK ANALYSIS
+# =========================================================
+apktool_output/
+jadx_output/
+apkleaks_output/raw/
+*.apk
+
+# =========================================================
+# FIRMWARE ANALYSIS
+# =========================================================
+*_firmware*.extracted/
+analysis_*/
+comprehensive_analysis_*/
+*.bin
+*.img
+
+# =========================================================
+# SERVICE ENUMERATION / SCANNING OUTPUT
+# =========================================================
+scan_results/
+netstat_results/
+enumeration_results/
+master_enumeration_*/
+analysis_output/
+advanced_scan_*.json
+capture_*.csv
+
+# =========================================================
+# NETWORK CAPTURES (Large Files)
+# =========================================================
+*.pcap
+*.pcapng
+*.cap
+product_traffic.pcap
+
+# =========================================================
+# TELEMETRY / GENERATED DATA (Optional)
+# =========================================================
+data/*.csv
+output/*.json
+output/*.png
+outputs/*.png
+output/*.pdf
+outputs/*.pdf
+data/threat-models/backups/
+
+# =========================================================
+# REPORTS (Auto-generated artifacts)
+# =========================================================
+reports/*.json
+reports/*.html
+reports/*.csv
+reports/*.txt
+# NOTE: Keep .md reports if they are final writeups
+# reports/*.md   <-- Uncomment if you want to ignore auto-generated markdown
+
+# =========================================================
+# VISUALIZATION / GRAPH OUTPUT
+# =========================================================
+*.png
+*.svg
+*.pdf
+
+# =========================================================
+# TEMP / CACHE / BACKUPS
+# =========================================================
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# =========================================================
+# IDE / EDITOR / OS
+# =========================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

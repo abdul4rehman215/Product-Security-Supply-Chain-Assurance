@@ -209,8 +209,6 @@ This is **practical engineering work**, not theoretical notes.
 
 > ✅ This final lab simulates a **real-world vulnerability reporting lifecycle** used by security teams and researchers to produce **vendor-ready, reproducible, and professional disclosure reports**.
 
----
-
 ## 🧩 Integrated Components Used
 
 - **Responsible Disclosure Framework**  
@@ -232,8 +230,6 @@ This is **practical engineering work**, not theoretical notes.
 
 - **Batch Report Generator (CSV/JSON)**  
   Scales reporting for multiple findings and supports vulnerability management workflows.
-
----
 
 ## 🎯 What This Final Lab Simulates
 

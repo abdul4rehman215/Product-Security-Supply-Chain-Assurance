@@ -329,7 +329,7 @@ Product-Security-Supply-Chain-Assurance/
 └── README.md
 ```
 
-### 📁 Standard Lab Folder Structure
+### 🧱 Standard Lab Folder Structure
 
 Each lab follows a consistent professional structure:
 

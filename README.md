@@ -207,7 +207,7 @@ This is **practical engineering work**, not theoretical notes.
 </div>
 <!-- ================================================================================ -->
 
-✅ This final lab simulates a **real-world vulnerability reporting lifecycle** used by security teams and researchers to produce **vendor-ready, reproducible, and professional disclosure reports**.
+> ✅ This final lab simulates a **real-world vulnerability reporting lifecycle** used by security teams and researchers to produce **vendor-ready, reproducible, and professional disclosure reports**.
 
 ---
 

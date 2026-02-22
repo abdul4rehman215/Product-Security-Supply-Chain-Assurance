@@ -40,21 +40,35 @@
 
 ---
 
-# 📌 Executive Summary
+# 🎯 Executive Summary
 
-This repository contains **20 structured, hands-on security engineering labs** covering:
+This repository demonstrates **hands-on security engineering capability across a 20-lab program** covering offensive security, protocol analysis, risk quantification, and vulnerability lifecycle execution.
 
-- 🔎 Attack surface discovery & product reconnaissance  
-- 🧠 Threat modeling & MITRE ATT&CK automation  
-- 📊 Security telemetry processing & visualization  
-- 🔍 Reverse engineering (ELF + .NET)  
-- 📡 Packet crafting, protocol reverse engineering & fuzzing  
-- 📉 Risk modeling & CVSS scoring  
-- 📝 Responsible disclosure & professional reporting automation  
+Key areas include:
 
-These labs simulate **real-world offensive security, detection engineering, and vulnerability lifecycle workflows** — moving from reconnaissance to disclosure.
+* 🔎 Attack surface discovery & reconnaissance automation
+* 🧠 Threat modeling with MITRE ATT&CK
+* 📊 Security telemetry processing & anomaly detection
+* 🔍 Reverse engineering (ELF, .NET, APK, firmware)
+* 📡 Packet crafting, protocol analysis & fuzz testing
+* 📉 Attack trees & CVSS v3.1 risk scoring
+* 📝 Responsible disclosure & automated vulnerability reporting
 
-This is **practical engineering work**, not theoretical notes.
+The work reflects **end-to-end engineering execution** — from reconnaissance to structured disclosure.
+
+Each lab includes real command execution, automation scripts, structured outputs, validation artifacts, and professional documentation.
+
+This is practical implementation work, not theoretical content.
+
+---
+
+# 📌 About This Repository
+
+This repository contains a structured 20-lab security engineering program executed in controlled Ubuntu lab environments using open-source tools.
+
+It focuses on building reproducible workflows for reconnaissance, reverse engineering, protocol testing, vulnerability quantification, and professional reporting.
+
+All labs emphasize automation-first design, structured output generation, and real-world security engineering practices suitable for offensive security, product security, detection engineering, and vulnerability management roles.
 
 ---
 
@@ -353,7 +367,7 @@ This ensures:
 
 # 🎓 Learning Outcomes Across 20 Labs
 
-This repository demonstrates the ability to:
+After completing all 20 labs, This repository demonstrates the ability to:
 
 - Perform full attack surface reconnaissance  
 - Reverse engineer binaries & undocumented protocols  
@@ -496,13 +510,35 @@ Execute responsibly within **approved lab environments only**.
 
 # ⚖ Ethical & Legal Notice
 
-All activities in this repository were conducted:
+All research, simulations, and security testing activities in this repository were conducted:
 
-- In controlled lab environments  
-- Against intentionally vulnerable systems  
-- For educational & defensive training purposes only  
+* In controlled lab environments
+* Against intentionally vulnerable, self-configured, or test systems
+* Using synthetic, generated, or authorized datasets
+* For educational, research, and defensive security engineering purposes
 
-Unauthorized exploitation outside approved environments is illegal and unethical.
+Simulated techniques may include:
+
+* Attack surface reconnaissance
+* Service and protocol enumeration
+* Reverse engineering and binary analysis
+* Packet crafting and protocol fuzzing
+* Vulnerability scoring (CVSS)
+* Structured disclosure report generation
+
+These activities are strictly intended for:
+
+* Defensive security training
+* Vulnerability research
+* Detection engineering
+* Secure software development improvement
+
+No unauthorized systems were targeted.
+No production systems were tested without permission.
+
+Misuse of the techniques demonstrated in this repository outside legally approved environments may be illegal and unethical.
+
+This repository is provided solely for educational, professional development, and responsible security engineering purposes.
 
 ---
 

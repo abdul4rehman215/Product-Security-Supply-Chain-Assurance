@@ -542,6 +542,14 @@ This repository is provided solely for educational, professional development, an
 
 ---
 
+## 🌐 Labs Portfolio Post on LinkedIn
+
+I also shared this Lab series Portfolio on LinkedIn with a concise portfolio summary, key highlights, and implementation context.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-View%20Project%20Post-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/posts/abdul4rehman215_product-security-supply-chain-assurance-labs-activity-7449116624411975680-Aono?)
+
+---
+
 # ⭐ Final Note
 
 This repository demonstrates end-to-end capability across:

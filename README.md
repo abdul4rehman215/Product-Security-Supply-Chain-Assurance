@@ -138,9 +138,9 @@ All labs emphasize automation-first design, structured output generation, and re
 | 09 | [Visualize Security Findings](lab09-visualize-security-findings-matplotlib) | Dashboard + PDF reporting |
 | 10 | [Update Threat Models with New Inputs](lab10-update-threat-models-with-new-data-inputs) | ATT&CK automation + delta logic |
 | 11 | [Decompile Binaries (Ghidra & dotPeek)](lab11-decompile-binaries-ghidra-dotpeek) | ELF + .NET static analysis |
-| 12 | [Supply Chain Update Security Audit](lab12-analyze-update-mechanisms-for-supply-chain) | APT/PIP + TLS posture review |
+| 12 | [Supply Chain Update Security Audit](lab12-analyze-update-mechanisms-for-supply-chain-risks) | APT/PIP + TLS posture review |
 | 13 | [Craft & Capture Packets (Scapy)](lab13-craft-and-capture-packets-using-scapy) | Packet engineering automation |
-| 14 | [Reverse-Engineer Undocumented Protocols](lab14-reverse-engineering-undocumented-protocols) | Custom protocol analysis + fuzzing |
+| 14 | [Reverse-Engineer Undocumented Protocols](lab14-reverse-engineeering-undocumented-protocols) | Custom protocol analysis + fuzzing |
 
 ---
 
@@ -174,7 +174,7 @@ All labs emphasize automation-first design, structured output generation, and re
 
 | Lab | Title | Focus Area |
 |-----|-------|------------|
-| 15 | [Detect Protocol Weaknesses](lab15-detect-protocol-weaknesses-with-crafted-packets) | Crafted packet vulnerability testing |
+| 15 | [Detect Protocol Weaknesses](lab15-detect-protocol-weaknesses-with-crafted-packet-tests) | Crafted packet vulnerability testing |
 | 16 | [Custom Scapy Layers](lab16-custom-scapy-layers) | Proprietary protocol engineering |
 | 17 | [Fuzz Network Protocols (Boofuzz)](lab17-fuzz-network-protocols-boofuzz) | Automated crash detection |
 | 18 | [Develop Attack Trees](lab18-develop-attack-trees) | Risk modeling & prioritization |
